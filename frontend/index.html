@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen Pharmacy Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-staff-snake logo-icon"></i>
+                <h2>NexGen<span>Rx</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+                <li data-target="inventory"><i class="fa-solid fa-boxes-stacked"></i> Inventory</li>
+                <li data-target="sales"><i class="fa-solid fa-cart-shopping"></i> Point of Sale</li>
+                <li data-target="reports"><i class="fa-solid fa-chart-line"></i> Reports</li>
+                <li data-target="settings"><i class="fa-solid fa-gear"></i> Settings</li>
+            </ul>
+            <div class="user-profile">
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                <div class="user-info">
+                    <p class="name">Admin User</p>
+                    <p class="role">Manager</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search medicines, orders, or customers...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn"><i class="fa-solid fa-bell"></i><span class="badge">3</span></button>
+                    <button class="btn-primary" id="addMedicineBtnTop"><i class="fa-solid fa-plus"></i> Add
+                        Medicine</button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="page-section active">
+                    <div class="dashboard-header">
+                        <h1>Overview</h1>
+                        <p>Welcome back! Here's your pharmacy's status today.</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fa-solid fa-capsules"></i></div>
+                            <div class="stat-details">
+                                <h3>Total Medicines</h3>
+                                <p class="stat-value" id="stat-total-medicines">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fa-solid fa-dollar-sign"></i></div>
+                            <div class="stat-details">
+                                <h3>Today's Sales</h3>
+                                <p class="stat-value">$1,240.00</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="stat-details">
+                                <h3>Low Stock Alerts</h3>
+                                <p class="stat-value">5</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-details">
+                                <h3>Customers</h3>
+                                <p class="stat-value">124</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-orders-section">
+                        <h2>Recent Additions</h2>
+                        <div class="table-container">
+                            <table id="recent-medicines-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Expiry Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Inventory Section -->
+                <section id="inventory" class="page-section">
+                    <div class="section-header">
+                        <h1>Inventory Management</h1>
+                        <button class="btn-primary" id="addMedicineBtn"><i class="fa-solid fa-plus"></i> Add New
+                            Medicine</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Expiry Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- POS / Sales Section -->
+                <section id="sales" class="page-section">
+                    <div class="section-header">
+                        <h1>Point of Sale</h1>
+                    </div>
+                    <div class="pos-container">
+                        <p>Sales module coming soon.</p>
+                    </div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="reports" class="page-section">
+                    <div class="section-header">
+                        <h1>Reports</h1>
+                    </div>
+                    <p>Reporting module coming soon.</p>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="page-section">
+                    <div class="section-header">
+                        <h1>Settings</h1>
+                    </div>
+                    <p>Settings module coming soon.</p>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding/Editing Medicine -->
+    <div class="modal-overlay" id="medicineModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Medicine</h2>
+                <button class="close-btn" id="closeModalBtn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="medicineForm">
+                    <input type="hidden" id="medId">
+                    <div class="form-group">
+                        <label for="medName">Medicine Name</label>
+                        <input type="text" id="medName" required placeholder="e.g., Amoxicillin">
+                    </div>
+                    <div class="form-group">
+                        <label for="medCategory">Category</label>
+                        <select id="medCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="Antibiotics">Antibiotics</option>
+                            <option value="Painkillers">Painkillers</option>
+                            <option value="Vitamins">Vitamins</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="medPrice">Price ($)</label>
+                            <input type="number" id="medPrice" step="0.01" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="medQuantity">Quantity</label>
+                            <input type="number" id="medQuantity" required placeholder="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="medExpiry">Expiry Date</label>
+                        <input type="date" id="medExpiry" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancelModalBtn">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Medicine</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
